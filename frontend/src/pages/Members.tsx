@@ -1,0 +1,36 @@
+import { useState } from 'react'
+import { Doughnut } from 'react-chartjs-2'
+import { UsersRound, RefreshCw, Search, ChevronLeft, ChevronRight, Crown, Heart, UserPlus, UserMinus } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import api from '../utils/api'
+import { useApi } from '../hooks/useApi'
+import { money, number, errorMessage } from '../utils/format'
+import { chartOptions, segmentColors } from '../utils/charts'
+import { useApp } from '../context/AppContext'
+import { Panel, Loading, EmptyState, ErrorState } from '../components/UI'
+import type { RFMResponse, Member } from '../types'
+
+const icons: Record<string, typeof Crown> = { Champion: Crown, Loyal: Heart, Potential: UserPlus, 'At-Risk': UserMinus }
+const descriptions: Record<string, string> = { Champion: 'High-value, highly active core customers', Loyal: 'Frequent repeat customers with strong loyalty', Potential: 'Customers with strong growth potential', 'At-Risk': 'Inactive customers who need re-engagement' }
+export default function Members() {
+  const { notify } = useApp()
+  const [running, setRunning] = useState(false)
+  const [group, setGroup] = useState('')
+  const [search, setSearch] = useState('')
+  const [page, setPage] = useState(0)
+  const rfm = useApi<RFMResponse>(() => api.post('/analysis/rfm').then(r => r.data), [])
+  const members = useApi<{ items: Member[]; total: number }>(() => api.get('/members', { params: { group: group || undefined, search: search || undefined, limit: 12, offset: page * 12 } }).then(r => r.data), [group, search, page])
+  const run = async () => { setRunning(true); try { await rfm.reload(); await members.reload(); notify('RFM segmentation completed and saved') } catch (e) { notify(errorMessage(e), 'error') } finally { setRunning(false) } }
+  const groups = rfm.data?.groups || []
+  const chart = { labels: groups.map(g => g.name), datasets: [{ data: groups.map(g => g.count), backgroundColor: segmentColors, borderWidth: 3, borderColor: '#fff' }] }
+  return <div className="fade-in space-y-6">
+    <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center"><div><h2 className="text-base font-bold">Understand members through R / F / M</h2><p className="mt-1 text-xs text-slate-500">Recency · Frequency · Monetary value, clustered locally into four groups using K-Means.</p></div><button onClick={run} disabled={running} className="flex items-center justify-center gap-2 rounded-xl bg-ink px-4 py-3 text-xs font-bold text-white hover:bg-moss disabled:opacity-50"><RefreshCw size={14} className={running ? 'animate-spin' : ''} />Recalculate Segments</button></div>
+    {rfm.error && <ErrorState message={errorMessage(rfm.error)} retry={rfm.reload} />}
+    {groups.length > 0 && <><div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{groups.map((g, i) => { const Icon = icons[g.name] || UsersRound; return <button key={g.name} onClick={() => { setGroup(group === g.name ? '' : g.name); setPage(0) }} className={`rounded-2xl border bg-white p-5 text-left shadow-card transition hover:-translate-y-0.5 ${group === g.name ? 'border-moss ring-2 ring-moss/10' : 'border-line'}`}><div className="flex items-center justify-between"><span className="grid h-9 w-9 place-items-center rounded-xl" style={{ backgroundColor: `${segmentColors[i]}18`, color: segmentColors[i] }}><Icon size={17} /></span><span className="text-2xl font-bold">{number(g.count)}</span></div><h3 className="mt-4 text-sm font-bold">{g.name}</h3><p className="mt-1 min-h-8 text-[10px] leading-4 text-slate-400">{descriptions[g.name]}</p><div className="mt-3 flex justify-between border-t border-line pt-3 text-[10px] text-slate-500"><span>R {g.avg_rfm.recency} days</span><span>F {g.avg_rfm.frequency} orders</span><span>M {money(g.avg_rfm.monetary)}</span></div></button> })}</div>
+    <Panel title="Segment Distribution" subtitle="Share of members in each segment" action={<span className="text-[10px] text-slate-400">Total {number(rfm.data?.total_members || 0)} members</span>}><div className="h-[280px]"><Doughnut data={chart} options={{ responsive: true, maintainAspectRatio: false, cutout: '68%', plugins: { legend: { position: 'right', labels: { usePointStyle: true, boxWidth: 8, padding: 18 } } } }} /></div></Panel></>}
+    <Panel title="Member Directory" subtitle="Select a segment card above to filter" action={<div className="relative"><Search size={14} className="absolute left-3 top-2.5 text-slate-400" /><input value={search} onChange={e => { setSearch(e.target.value); setPage(0) }} placeholder="Search name, member code or email" className="w-48 rounded-lg border border-line bg-cream py-2 pl-8 pr-3 text-[11px] outline-none focus:border-moss sm:w-60" /></div>}>
+      {group && <div className="mb-4 flex items-center gap-2 text-xs">Current filter: <span className="rounded-full bg-sage px-3 py-1 font-semibold text-moss">{group}</span><button onClick={() => { setGroup(''); setPage(0) }} className="text-slate-400">Clear</button></div>}
+      {members.loading ? <Loading /> : members.error ? <ErrorState message={errorMessage(members.error)} retry={members.reload} /> : members.data?.items.length ? <><div className="overflow-x-auto"><table className="w-full min-w-[760px] text-left text-xs"><thead><tr className="border-b border-line text-[10px] uppercase tracking-wider text-slate-400"><th className="pb-3">Member</th><th className="pb-3">Region</th><th className="pb-3 text-right">Last Order</th><th className="pb-3 text-right">Frequency</th><th className="pb-3 text-right">Total Spend</th><th className="pb-3">Segment</th></tr></thead><tbody>{members.data.items.map(m => <tr key={m.id} className="border-b border-line/60 last:border-0 hover:bg-cream/60"><td className="py-3.5"><div className="flex items-center gap-3"><div className="grid h-8 w-8 place-items-center rounded-full bg-sage text-[10px] font-bold text-moss">{m.name?.slice(0, 2) || m.member_code.slice(0, 2)}</div><div><p className="font-semibold">{m.name || 'Unnamed Member'}</p><p className="mt-0.5 text-[9px] text-slate-400">{m.member_code}</p></div></div></td><td className="text-slate-500">{m.region}</td><td className="text-right">{m.rfm_recency ?? '—'} days</td><td className="text-right">{m.rfm_frequency ?? '—'} orders</td><td className="text-right font-semibold">{money(m.rfm_monetary)}</td><td><span className="rounded-full bg-sage px-2.5 py-1 text-[10px] font-medium text-moss">{m.rfm_group || 'Not Segmented'}</span></td></tr>)}</tbody></table></div><div className="mt-4 flex items-center justify-between border-t border-line pt-4 text-[11px] text-slate-500"><span>Total {number(members.data.total)} · Page {page + 1}</span><div className="flex gap-2"><button disabled={page === 0} onClick={() => setPage(p => p - 1)} className="rounded-lg border border-line p-2 disabled:opacity-30"><ChevronLeft size={14} /></button><button disabled={(page + 1) * 12 >= members.data.total} onClick={() => setPage(p => p + 1)} className="rounded-lg border border-line p-2 disabled:opacity-30"><ChevronRight size={14} /></button></div></div></> : <EmptyState title="No Members Match Your Filters" description="Clear the filters or import member and order data first." action={<Link to="/upload" className="text-xs font-bold text-moss">Import Data</Link>} />}
+    </Panel>
+  </div>
+}

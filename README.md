@@ -1,4 +1,5 @@
 
+```markdown
 # SalesAI Analytics Platform
 
 A local-first, full-stack e-commerce analytics platform designed for Hong Kong businesses. Sales analysis, data cleaning, RFM segmentation, Apriori market basket analysis, and inventory forecasting all run locally on your machine. Only the optional **AI Business Advisor** sends aggregate metrics to DeepSeek or Gemini when you actively request recommendations.
@@ -222,5 +223,4 @@ docker compose logs -f backend worker frontend
 
 ```
 
-```#   S m a r t _ S a l e s _ A n a l y s i s  
- 
+```

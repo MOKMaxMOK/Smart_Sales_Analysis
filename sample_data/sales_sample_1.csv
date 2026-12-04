@@ -1,0 +1,21 @@
+﻿order_number,order_date,member_code,member_name,email,region,sku,product_name,category,quantity,unit_price,total_amount,channel,status,current_stock
+HK-SAMPLE1-0001,2026-12-04,HKS1000,Sample Customer 1,sample10@example.com,Hong Kong Island,HK-ELEC-001,Wireless Noise-Cancelling Headphones,Electronics,1,1299,1299,Online Store,completed,36
+HK-SAMPLE1-0002,2026-12-03,HKS1001,Sample Customer 2,sample11@example.com,Kowloon,HK-ELEC-002,65W USB-C GaN Charger,Electronics,2,299,598,Marketplace,completed,100
+HK-SAMPLE1-0003,2026-12-02,HKS1002,Sample Customer 3,sample12@example.com,New Territories,HK-ELEC-003,Mechanical Keyboard,Electronics,3,899,2697,Retail Store,completed,174
+HK-SAMPLE1-0004,2026-12-01,HKS1003,Sample Customer 4,sample13@example.com,Hong Kong Island,HK-HOME-001,Ceramic Coffee Mug,Home & Living,1,129,129,Online Store,completed,128
+HK-SAMPLE1-0005,2026-11-30,HKS1004,Sample Customer 5,sample14@example.com,Kowloon,HK-HOME-002,Scented Soy Candle,Home & Living,2,189,378,Marketplace,completed,39
+HK-SAMPLE1-0006,2026-11-29,HKS1005,Sample Customer 6,sample15@example.com,New Territories,HK-HOME-003,Cotton Throw Blanket,Home & Living,3,399,1197,Retail Store,completed,51
+HK-SAMPLE1-0007,2026-11-28,HKS1006,Sample Customer 7,sample16@example.com,Hong Kong Island,HK-BEAU-001,Vitamin C Face Serum,Beauty & Wellness,1,359,359,Online Store,completed,107
+HK-SAMPLE1-0008,2026-11-27,HKS1007,Sample Customer 8,sample17@example.com,Kowloon,HK-BEAU-002,Hand Care Duo,Beauty & Wellness,2,159,318,Marketplace,completed,104
+HK-SAMPLE1-0009,2026-11-26,HKS1000,Sample Customer 1,sample10@example.com,New Territories,HK-FOOD-001,Hong Kong Blend Coffee 250g,Groceries,3,148,444,Retail Store,completed,108
+HK-SAMPLE1-0010,2026-11-25,HKS1001,Sample Customer 2,sample11@example.com,Hong Kong Island,HK-FOOD-002,Almond Butter Cookies,Groceries,1,88,88,Online Store,completed,109
+HK-SAMPLE1-0011,2026-11-24,HKS1002,Sample Customer 3,sample12@example.com,Kowloon,HK-OUTF-001,Packable Rain Jacket,Fashion,2,499,998,Marketplace,completed,178
+HK-SAMPLE1-0012,2026-11-23,HKS1003,Sample Customer 4,sample13@example.com,New Territories,HK-OUTF-002,Everyday Canvas Tote,Fashion,3,219,657,Retail Store,completed,40
+HK-SAMPLE1-0013,2026-11-22,HKS1004,Sample Customer 5,sample14@example.com,Hong Kong Island,HK-FIT-001,Yoga Mat Pro,Sports & Outdoors,1,349,349,Online Store,completed,76
+HK-SAMPLE1-0014,2026-11-21,HKS1005,Sample Customer 6,sample15@example.com,Kowloon,HK-FIT-002,Insulated Water Bottle,Sports & Outdoors,2,259,518,Marketplace,completed,39
+HK-SAMPLE1-0015,2026-11-20,HKS1006,Sample Customer 7,sample16@example.com,New Territories,HK-BABY-001,Baby Bamboo Dinner Set,Baby & Kids,3,299,897,Retail Store,completed,40
+HK-SAMPLE1-0016,2026-11-19,HKS1007,Sample Customer 8,sample17@example.com,Hong Kong Island,HK-PET-001,Orthopaedic Pet Bed,Pet Supplies,1,459,459,Online Store,completed,169
+HK-SAMPLE1-0017,2026-11-18,HKS1000,Sample Customer 1,sample10@example.com,Kowloon,HK-OFFI-001,Ergonomic Laptop Stand,Office,2,389,778,Marketplace,completed,144
+HK-SAMPLE1-0018,2026-11-17,HKS1001,Sample Customer 2,sample11@example.com,New Territories,HK-OFFI-002,Desk Organiser Set,Office,3,149,447,Retail Store,completed,73
+HK-SAMPLE1-0019,2026-11-16,HKS1002,Sample Customer 3,sample12@example.com,Hong Kong Island,HK-HOME-004,Bamboo Storage Box,Home & Living,1,169,169,Online Store,completed,47
+HK-SAMPLE1-0020,2026-11-15,HKS1003,Sample Customer 4,sample13@example.com,Kowloon,HK-BEAU-003,Daily Mineral Sunscreen,Beauty & Wellness,2,239,478,Marketplace,completed,70

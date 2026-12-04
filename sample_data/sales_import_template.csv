@@ -1,0 +1,4 @@
+﻿order_number,order_date,member_code,member_name,email,region,sku,product_name,category,quantity,unit_price,total_amount,channel,status,current_stock
+HK-EXAMPLE-0001,2026-01-15,HKM0001,Chan Tai Man,customer001@example.com,Hong Kong Island,HK-HOME-001,Ceramic Coffee Mug,Home & Living,2,129,258,Online Store,completed,80
+HK-EXAMPLE-0002,2026-01-16,HKM0002,Wong Mei Ling,customer002@example.com,Kowloon,HK-FOOD-001,Hong Kong Blend Coffee 250g,Groceries,1,148,148,Retail Store,completed,65
+HK-EXAMPLE-0002,2026-01-16,HKM0002,Wong Mei Ling,customer002@example.com,Kowloon,HK-FOOD-002,Almond Butter Cookies,Groceries,2,88,176,Retail Store,completed,120

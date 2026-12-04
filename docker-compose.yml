@@ -1,0 +1,55 @@
+version: "3.9"
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: salesai
+      POSTGRES_PASSWORD: salesai_local
+      POSTGRES_DB: salesai
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U salesai -d salesai"]
+      interval: 5s
+      retries: 20
+  mongo:
+    image: mongo:7.0
+    ports: ["27017:27017"]
+    volumes: ["mongodata:/data/db"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    volumes: ["redisdata:/data"]
+  backend:
+    build: ./backend
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    env_file: .env
+    ports: ["8000:8000"]
+    volumes: ["./backend:/app"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      mongo: {condition: service_healthy}
+      redis: {condition: service_started}
+  worker:
+    build: ./backend
+    command: celery -A app.tasks.celery_app worker --loglevel=info
+    env_file: .env
+    volumes: ["./backend:/app"]
+    depends_on:
+      backend: {condition: service_started}
+      redis: {condition: service_started}
+  frontend:
+    build: ./frontend
+    command: npm run dev -- --host 0.0.0.0
+    ports: ["3000:3000"]
+    volumes: ["./frontend:/app", "frontend_node_modules:/app/node_modules"]
+    depends_on: [backend]
+volumes:
+  pgdata:
+  mongodata:
+  redisdata:
+  frontend_node_modules:
